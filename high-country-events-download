@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download High Country Events</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .container {
+            text-align: center;
+            padding: 20px;
+        }
+        h1 {
+            margin-bottom: 20px;
+        }
+        .button {
+            display: inline-block;
+            padding: 15px 30px;
+            margin: 10px;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        .button:hover {
+            background: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📅 High Country Events</h1>
+        <p>Discover events in North Carolina's High Country</p>
+        <div id="buttons">
+            <a href="#" id="appLink" class="button">Download App</a>
+        </div>
+        <p style="margin-top: 20px; font-size: 14px;">Redirecting...</p>
+    </div>
+
+    <script>
+        const iOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+        const android = /Android/.test(navigator.userAgent);
+        
+        const iosUrl = "https://apps.apple.com/us/app/high-country-events/idYOUR_APP_ID"; // Replace with your actual App Store URL
+        const androidUrl = "https://play.google.com/store/apps/details?id=com.highcountry.events"; // Replace with your actual Play Store URL
+        
+        const appLink = document.getElementById('appLink');
+        
+        if (iOS) {
+            appLink.href = iosUrl;
+            appLink.textContent = "Download on App Store";
+            window.location.href = iosUrl;
+        } else if (android) {
+            appLink.href = androidUrl;
+            appLink.textContent = "Get it on Google Play";
+            window.location.href = androidUrl;
+        } else {
+            // Desktop - show both options
+            document.getElementById('buttons').innerHTML = `
+                <a href="${iosUrl}" class="button">App Store</a>
+                <a href="${androidUrl}" class="button">Google Play</a>
+            `;
+            document.querySelector('p').textContent = "Choose your platform:";
+        }
+    </script>
+</body>
+</html>
